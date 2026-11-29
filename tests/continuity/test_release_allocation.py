@@ -21,6 +21,7 @@ class ReleaseAllocationTests(unittest.TestCase):
         (self.root / "VERSION").write_text("0.3.0\n")
         self.environ = {
             "GITHUB_REF": "refs/heads/main", "GITHUB_REPOSITORY": module.REPOSITORY,
+            "GITHUB_REPOSITORY_ID": module.REPOSITORY_ID,
             "GITHUB_SHA": HEAD, "ROOMWAVE_EXPECTED_SHA": HEAD,
             "GITHUB_RUN_ID": "123456789", "GITHUB_RUN_NUMBER": "3", "GITHUB_RUN_ATTEMPT": "1",
             "ROOMWAVE_ALLOCATION_ARTIFACT_ID": "567001",
@@ -88,6 +89,15 @@ class ReleaseAllocationTests(unittest.TestCase):
         for changes in variants:
             with self.subTest(changes=changes), self.assertRaises(module.Blocked):
                 module.Allocation(self.root, {**self.environ, **changes}).read()
+
+    def test_repository_rename_preserves_receipt_identity_and_rejects_other_ids(self):
+        alias = {**self.environ, "GITHUB_REPOSITORY": module.RENAMED_REPOSITORY}
+        self.assertEqual(module.identity(self.root, alias), self.operator.expected)
+        for repo in (module.REPOSITORY, module.RENAMED_REPOSITORY):
+            for repo_id in ("", "999999"):
+                with self.subTest(repo=repo, repo_id=repo_id), self.assertRaises(module.Blocked):
+                    module.identity(self.root, {**self.environ, "GITHUB_REPOSITORY": repo,
+                                               "GITHUB_REPOSITORY_ID": repo_id})
 
     def test_new_explicit_dispatch_allocates_first_attempt_without_reusing_old_intent(self):
         self.exported()

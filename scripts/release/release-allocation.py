@@ -19,7 +19,11 @@ import tempfile
 APP = "6837899703"
 BUNDLE = "org.timelabs.moleculefoundry"
 TEAM = "398XACWZ7G"
+# Preserve the receipt namespace across the repository rename: allocated
+# build IDs and already accepted receipts must not be reinterpreted.
 REPOSITORY = "timelabs-npo/blueshoes-roomwave"
+RENAMED_REPOSITORY = "timelabs-npo/xsurf"
+REPOSITORY_ID = "1470707830"
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 DIGEST = re.compile(r"[0-9a-f]{64}\Z")
 
@@ -84,7 +88,10 @@ def digest(path):
 
 def identity(root, environ):
     require(environ.get("GITHUB_REF") == "refs/heads/main", "Release requires main")
-    require(environ.get("GITHUB_REPOSITORY") == REPOSITORY, "Unexpected release repository")
+    repository = environ.get("GITHUB_REPOSITORY")
+    require(repository in (REPOSITORY, RENAMED_REPOSITORY)
+            and environ.get("GITHUB_REPOSITORY_ID") == REPOSITORY_ID,
+            "Unexpected release repository")
     source = environ.get("GITHUB_SHA", "")
     require(SHA.fullmatch(source) and source == environ.get("ROOMWAVE_EXPECTED_SHA"),
             "An exact independently reviewed source SHA is required")
