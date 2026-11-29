@@ -34,6 +34,6 @@ Apple operates TestFlight and may provide the developer with installation, usage
 
 ## Questions and requests
 
-Use **Send Beta Feedback** in TestFlight to contact the developer privately about this beta or request help concerning submitted feedback. General product issues can also be reported at [the Roomwave repository](https://github.com/timelabs-npo/blueshoes-roomwave/issues); GitHub issues are public. Do not put private photographs, home scans, credentials or contact details into a public issue.
+Use **Send Beta Feedback** in TestFlight to contact the developer privately about this beta or request help concerning submitted feedback. General product issues can also be reported at [the xsurf repository](https://github.com/timelabs-npo/xsurf/issues); GitHub issues are public. Do not put private photographs, home scans, credentials or contact details into a public issue.
 
 The beta does not require an X account to play the authored courses or create a local course. The policy will be updated before adding backend activity delivery, a new data destination, or a different use of social data.

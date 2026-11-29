@@ -35,7 +35,7 @@ If Apple already reports `usesNonExemptEncryption=false`, no receipt or encrypti
 5. Associates only this build with the verified existing internal group, preserving older builds and testers.
 6. Reads back the exact metadata, encryption flag, group membership and internal state.
 
-The marketing and privacy URLs must return HTTP 200 before any mutation. The current policy target is https://github.com/timelabs-npo/blueshoes-roomwave/blob/main/docs/PRIVACY.md . Availability of the URL does not replace the coordinator's policy-content review.
+The marketing and privacy URLs must return HTTP 200 before any mutation. The current policy target is https://github.com/timelabs-npo/xsurf/blob/main/docs/PRIVACY.md . Availability of the URL does not replace the coordinator's policy-content review.
 
 ## Results and recovery
 

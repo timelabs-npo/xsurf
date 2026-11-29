@@ -58,9 +58,9 @@ The default en-US content is exported as `DEFAULT_CONTENT` near the top of the s
 
 Before applying it, the coordinator must compare this copy with the actual validated 0.3.0 build. A reviewed JSON override can supply `description`, `whatsNew` and `reviewNotes` with `--content-file`. These values must describe the real build; do not put contact details or credentials in descriptions or notes. The helper stages `demoAccountRequired=false` because the intended core experience is available offline without login. If that changes, do not use this configuration until the review flow and helper are updated.
 
-Marketing URL: https://github.com/timelabs-npo/blueshoes-roomwave
+Marketing URL: https://github.com/timelabs-npo/xsurf
 
-Privacy URL: https://github.com/timelabs-npo/blueshoes-roomwave/blob/main/docs/PRIVACY.md
+Privacy URL: https://github.com/timelabs-npo/xsurf/blob/main/docs/PRIVACY.md
 
 Both must return an observed HTTP 200 without redirects before any mutation. Root has prepared the new policy separately; this gate remains until it is actually public. A successful URL request only establishes availability: the coordinator must also verify the policy accurately describes the shipped data flows.
 
